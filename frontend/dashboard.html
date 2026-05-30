@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Secure Messaging</title>
+  <meta name="description" content="Send and receive Caesar-cipher encrypted messages securely." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-layout">
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-brand">
+      <span class="nav-icon" aria-hidden="true">🔐</span>
+      <span class="brand-name">Secure Messenger</span>
+    </div>
+    <div class="navbar-user">
+      <div class="user-badge">
+        <span class="user-avatar" id="user-avatar" aria-hidden="true">?</span>
+        <span id="nav-username" aria-label="Logged in as">Loading…</span>
+      </div>
+      <button id="logout-btn" class="btn btn-danger btn-sm" aria-label="Log out">
+        🚪 Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Dashboard Grid -->
+  <main class="dashboard-main" role="main">
+
+    <!-- ── Send Message Card ──────────────────────────── -->
+    <section class="card" aria-label="Send encrypted message">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="title-icon" aria-hidden="true">📤</span>
+          Send Encrypted Message
+        </div>
+        <span class="card-badge">Caesar Cipher</span>
+      </div>
+
+      <!-- Send Alert -->
+      <div id="send-alert" role="alert" aria-live="polite" style="display:none;"></div>
+
+      <form id="send-form" novalidate>
+
+        <!-- Recipient -->
+        <div class="form-group">
+          <label for="recipient-select">Recipient</label>
+          <select id="recipient-select" class="form-select" required aria-label="Choose recipient">
+            <option value="" disabled selected>— Select a user —</option>
+          </select>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+          <label for="message-input">Message</label>
+          <textarea
+            id="message-input"
+            class="form-control textarea"
+            placeholder="Type your message… (max 2000 characters)"
+            maxlength="2000"
+            required
+            aria-label="Message to encrypt and send"
+          ></textarea>
+        </div>
+
+        <!-- Caesar Shift Key -->
+        <div class="form-group">
+          <label for="shift-input">Caesar Shift Key</label>
+          <div class="encrypt-meta">
+            <span aria-hidden="true">🔢</span>
+            Shift:
+            <input
+              type="number"
+              id="shift-input"
+              class="shift-input"
+              value="3"
+              min="1"
+              max="25"
+              aria-label="Caesar cipher shift value"
+            />
+            <span>/ 25 — higher = stronger obfuscation</span>
+          </div>
+        </div>
+
+        <!-- Preview of ciphertext -->
+        <div class="form-group" id="cipher-preview-group" style="display:none;">
+          <label>Cipher Preview</label>
+          <div class="encrypt-meta" style="flex-direction: column; align-items:flex-start; gap:4px;">
+            <span style="font-size:0.75rem; color:var(--text-muted);">🔒 What will be stored in the database:</span>
+            <span id="cipher-preview-text" style="font-family:monospace; font-size:0.8rem; color:var(--warning); word-break:break-all;"></span>
+          </div>
+        </div>
+
+        <button type="submit" id="send-btn" class="btn btn-primary">
+          <span id="send-btn-text">🔒 Encrypt &amp; Send</span>
+        </button>
+
+      </form>
+
+      <!-- Security Badges -->
+      <div class="security-panel" aria-label="Security information">
+        <div class="sec-badge"><span>✔</span> JWT Authenticated</div>
+        <div class="sec-badge"><span>✔</span> Caesar Encrypted</div>
+        <div class="sec-badge"><span>✔</span> SQLite Stored</div>
+      </div>
+    </section>
+
+    <!-- ── Inbox Card ─────────────────────────────────── -->
+    <section class="card" aria-label="Message inbox">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="title-icon" aria-hidden="true">📥</span>
+          Inbox
+          <span id="message-count-badge" class="card-badge" aria-label="Message count">0 messages</span>
+        </div>
+        <button id="refresh-btn" class="btn-refresh" aria-label="Refresh messages" title="Refresh">
+          🔄
+        </button>
+      </div>
+
+      <!-- Messages List -->
+      <div id="messages-container" class="messages-list" role="list" aria-live="polite" aria-label="Messages">
+        <!-- Populated by dashboard.js -->
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">📭</span>
+          <p>No messages yet.<br/>Send one to get started!</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast notifications container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

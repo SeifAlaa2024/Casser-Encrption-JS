@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Secure Messaging</title>
+  <meta name="description" content="Log in to your encrypted messaging account. Messages secured with Caesar Cipher and JWT authentication." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <main class="auth-card" role="main">
+
+    <!-- Brand -->
+    <div class="auth-logo">
+      <div class="logo-icon" aria-hidden="true">🔐</div>
+      <h1>Secure Messenger</h1>
+      <p>End-to-end Caesar Cipher encryption</p>
+    </div>
+
+    <!-- Alert area -->
+    <div id="login-alert" role="alert" aria-live="polite" style="display:none;"></div>
+
+    <!-- Login Form -->
+    <form id="login-form" novalidate>
+
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">👤</span>
+          <input
+            type="text"
+            id="login-username"
+            name="username"
+            class="form-control"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+            minlength="3"
+          />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <div class="input-wrapper">
+          <span class="input-icon" aria-hidden="true">🔑</span>
+          <input
+            type="password"
+            id="login-password"
+            name="password"
+            class="form-control"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+            minlength="6"
+          />
+        </div>
+      </div>
+
+      <button type="submit" id="login-btn" class="btn btn-primary">
+        <span id="login-btn-text">Sign In</span>
+      </button>
+
+    </form>
+
+    <p class="auth-footer">
+      Don't have an account?
+      <a href="register.html" id="go-register">Create one</a>
+    </p>
+
+  </main>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>
